@@ -4,7 +4,7 @@ import cv2
 from ultralytics import YOLO
 
 # Load a pretrained model (or replace with your custom "best.pt")
-model = YOLO("/home/leog/Documents/bogobot/best_small.pt")
+model = YOLO("/home/vboxuser/Documents/bogobot_model/Vision-Bogobots/best_small.pt")
 
 camera_index = 0  # 0 = built-in/default webcam, 1 = external USB webcam
 
@@ -33,26 +33,6 @@ try:
         result = results[0]
 
         timestamp = datetime.now().isoformat(timespec="milliseconds")
-
-        if result.boxes is not None and len(result.boxes) > 0:
-            boxes_xyxy = result.boxes.xyxy.cpu().numpy()
-            confs = result.boxes.conf.cpu().numpy()
-            cls_ids = result.boxes.cls.cpu().numpy().astype(int)
-
-            for (x1, y1, x2, y2), conf, cls_id in zip(boxes_xyxy, confs, cls_ids):
-                writer.writerow([
-                    frame_idx,
-                    timestamp,
-                    cls_id,
-                    model.names[cls_id],
-                    round(float(conf), 4),
-                    round(float(x1), 2),
-                    round(float(y1), 2),
-                    round(float(x2), 2),
-                    round(float(y2), 2),
-                ])
-            # Flush to disk so detections aren't lost if closed abruptly
-            f.flush()
 
         # Display live annotated feed
         annotated_frame = result.plot()
