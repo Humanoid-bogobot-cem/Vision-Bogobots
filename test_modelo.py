@@ -4,7 +4,7 @@ import cv2
 from ultralytics import YOLO
 
 # Load a pretrained model (or replace with your custom "best.pt")
-model = YOLO("/home/vboxuser/Documents/bogobot_model/Vision-Bogobots/best_small.pt")
+model = YOLO("/home/leog/Documents/bogobot/best_small.pt")
 
 camera_index = 0  # 0 = built-in/default webcam, 1 = external USB webcam
 
